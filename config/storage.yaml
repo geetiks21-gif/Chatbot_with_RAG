@@ -1,0 +1,77 @@
+# ============================================================
+# AI Agent MVP - Azure Storage Configuration
+# ============================================================
+# Configure your Azure Storage connection here
+# ============================================================
+
+# ----------------- Azure Blob Storage -----------------
+azure_storage:
+  # Connection String (recommended for simplicity)
+  # Get from: Azure Portal > Storage Account > Access Keys
+  connection_string: "${AZURE_STORAGE_CONNECTION_STRING}"
+  
+  # OR use individual credentials:
+  # account_name: "your-storage-account"
+  # account_key: "${AZURE_STORAGE_ACCOUNT_KEY}"
+  # account_url: "https://your-storage-account.blob.core.windows.net"
+  
+  # Container Settings
+  container_name: "ai-agent-data"          # Your blob container name
+  
+  # Optional: Specific folders within container
+  folders:
+    training_data: "training/"             # Training documents
+    embeddings: "embeddings/"              # Pre-computed embeddings
+    cache: "cache/"                        # Cached responses
+
+# ----------------- Data Sync Settings -----------------
+sync:
+  enabled: true
+  interval_minutes: 60                     # Auto-sync interval
+  on_startup: true                         # Sync on application start
+  
+  # File patterns to sync
+  include_patterns:
+    - "*.csv"
+    - "*.json"
+    - "*.txt"
+    - "*.pdf"
+    - "*.md"
+  
+  exclude_patterns:
+    - "*.tmp"
+    - "*.log"
+    - ".DS_Store"
+
+# ----------------- Local Storage Fallback -----------------
+local_storage:
+  enabled: true                            # Use local storage as fallback
+  data_directory: "./data"
+  
+  # Subdirectories
+  paths:
+    raw_data: "./data/raw"
+    processed: "./data/processed"
+    embeddings: "./data/embeddings"
+    cache: "./data/cache"
+    uploads: "./data/uploads"
+
+# ----------------- Data Processing -----------------
+processing:
+  # Supported file types
+  file_handlers:
+    csv:
+      encoding: "utf-8"
+      delimiter: ","
+    json:
+      encoding: "utf-8"
+    txt:
+      encoding: "utf-8"
+    pdf:
+      extract_text: true
+      
+  # Data transformation
+  transform:
+    lowercase_columns: false
+    strip_whitespace: true
+    remove_duplicates: true

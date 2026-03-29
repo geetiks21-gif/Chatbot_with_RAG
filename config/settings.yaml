@@ -1,0 +1,111 @@
+# ============================================================
+# AI Agent MVP - Main Configuration
+# ============================================================
+# Edit this file to customize your AI Agent
+# ============================================================
+
+# ----------------- Agent Identity -----------------
+agent:
+  name: "AI Assistant"                    # Display name in chat
+  description: "Your intelligent AI assistant"
+  welcome_message: "👋 Hello! I'm your AI Assistant. How can I help you today?"
+  icon: "🤖"                              # Emoji icon for the agent
+  version: "1.0.0"
+  
+# ----------------- LLM Configuration -----------------
+llm:
+  # Provider: "azure", "openai", "ollama"
+  provider: "openai"                       # Default provider
+  enabled: true
+  
+  # Azure OpenAI Settings
+  azure:
+    api_key: "${AZURE_OPENAI_API_KEY}"    # Use env var or paste directly
+    endpoint: "${AZURE_OPENAI_ENDPOINT}"   # e.g., https://your-resource.openai.azure.com/
+    api_version: "2024-02-15-preview"
+    deployment_name: "gpt-4o"              # Your deployment name
+  
+  # OpenAI Settings (if using OpenAI directly)
+  openai:
+    api_key: "${OPENAI_API_KEY}"
+    model: "gpt-4-turbo-preview"
+  
+  # Ollama Settings (for local models)
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "llama3"
+  
+  # Model Parameters (applies to all providers)
+  parameters:
+    temperature: 0.3                       # Lower = more focused responses
+    max_tokens: 4000
+    top_p: 0.9
+    frequency_penalty: 0.0
+    presence_penalty: 0.0
+    
+  # Response Settings
+  response:
+    streaming: true                        # Enable streaming responses
+    timeout_seconds: 120                   # Request timeout
+
+# ----------------- Vector Database -----------------
+vector_db:
+  enabled: true
+  provider: "chromadb"
+  persist_directory: "./data/vector_db"
+  collection_name: "ai_agent_knowledge"
+  embedding_model: "all-MiniLM-L6-v2"
+    
+# ----------------- RAG Configuration -----------------
+rag:
+  enabled: true
+  chunk_size: 1500                         # Characters per chunk (larger = more context)
+  chunk_overlap: 300                       # Overlap between chunks
+  top_k: 8                                 # Number of relevant chunks to retrieve
+  min_relevance: 0.15                      # Lower threshold → catches more PDF results (raw PDF text scores lower)
+  similarity_threshold: 0.15              # Keep in sync with min_relevance
+  max_context_length: 12000               # Larger context window for document Q&A
+
+# ----------------- Data Handlers -----------------
+handlers: {}
+
+# ----------------- UI Configuration -----------------
+ui:
+  page_title: "AI Agent MVP"
+  page_icon: "🤖"
+  layout: "wide"                           # "wide" or "centered"
+  sidebar_state: "expanded"
+  
+  # Chat Settings
+  chat:
+    show_context: false                    # Show retrieved context
+    show_sources: true                     # Show data sources
+    max_history: 50                        # Max conversation history
+
+# ----------------- Security -----------------
+security:
+  rate_limit:
+    requests_per_minute: 30
+    requests_per_hour: 500
+    burst_size: 10
+  
+  validation:
+    max_input_length: 10000
+    min_input_length: 1
+    allow_html: false
+  
+  require_authentication: false
+  api_keys: []
+
+# ----------------- Caching -----------------
+cache:
+  enabled: true
+  ttl_seconds: 3600                        # Cache time-to-live
+  max_size_mb: 500                         # Max cache size
+  directory: "./data/cache"
+
+# ----------------- Logging -----------------
+logging:
+  level: "INFO"                            # DEBUG, INFO, WARNING, ERROR
+  file: "./logs/agent.log"
+  format: "json"                           # "json" or "text"

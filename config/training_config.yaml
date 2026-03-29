@@ -1,0 +1,103 @@
+# ============================================================
+# AI Agent MVP - RAG Training Configuration
+# ============================================================
+# Customize how your documents are processed and stored
+# ============================================================
+
+# ----------------- Source Documents -----------------
+# Where your documents are located
+source_directory: "./docs"
+
+# File types to process
+file_types:
+  - ".txt"
+  - ".md"
+  - ".markdown"
+  - ".pdf"
+  - ".csv"
+  - ".json"
+  - ".docx"
+  - ".doc"
+
+# Files/patterns to exclude
+exclude_patterns:
+  - "*.tmp"
+  - "*.bak"
+  - ".*"           # Hidden files
+  - "__pycache__"
+  - "*.pyc"
+
+# ----------------- Chunking Settings -----------------
+# How documents are split for optimal retrieval
+chunking:
+  # Strategy: "fixed", "sentence", "recursive", "markdown"
+  # - fixed:     Split by character count (simple, reliable)
+  # - sentence:  Split by sentences (preserves meaning)
+  # - recursive: Try natural breaks, then fall back to fixed
+  # - markdown:  Split by headers (best for MD files)
+  strategy: "recursive"
+  
+  # Target size of each chunk in characters
+  # Smaller = more precise retrieval, larger = more context
+  # Recommended: 500-2000 characters
+  chunk_size: 1000
+  
+  # Overlap between chunks (helps preserve context)
+  # Recommended: 10-25% of chunk_size
+  chunk_overlap: 200
+
+# ----------------- Vector Database -----------------
+# Where embeddings are stored
+vector_db:
+  # Local storage path
+  persist_directory: "./data/vector_db"
+  
+  # Embedding model (sentence-transformers)
+  # Options:
+  # - all-MiniLM-L6-v2        (fast, good quality, 384 dim)
+  # - all-mpnet-base-v2       (better quality, slower, 768 dim)
+  # - multi-qa-mpnet-base-v1  (optimized for Q&A)
+  embedding_model: "all-MiniLM-L6-v2"
+
+# ----------------- Collection Settings -----------------
+# Name for your document collection
+# Use different names for different knowledge bases
+collection_name: "ai_agent_knowledge"
+
+# ----------------- Advanced Settings -----------------
+# Processing settings
+batch_size: 100          # Documents per batch (memory optimization)
+show_progress: true      # Show progress during training
+
+# Metadata settings
+include_file_metadata: true    # Include file name, path, etc.
+include_chunk_metadata: true   # Include chunk position info
+
+
+# ============================================================
+# CUSTOMIZATION EXAMPLES
+# ============================================================
+# 
+# Example 1: Training FAQ data
+# ----------------------------
+# collection_name: "faq_knowledge"
+# chunking:
+#   strategy: "sentence"
+#   chunk_size: 500
+#
+# Example 2: Training technical documentation
+# -------------------------------------------
+# collection_name: "tech_docs"
+# chunking:
+#   strategy: "markdown"
+#   chunk_size: 2000
+#
+# Example 3: Training from CSV data
+# ---------------------------------
+# source_directory: "./data/csv_data"
+# file_types: [".csv"]
+# chunking:
+#   strategy: "fixed"
+#   chunk_size: 500
+#
+# ============================================================
