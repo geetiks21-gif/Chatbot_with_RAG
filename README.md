@@ -4,10 +4,9 @@ A modular, open-source AI Agent platform with RAG (Retrieval Augmented Generatio
 
 ## ✨ Features
 
-- **🔌 Pluggable LLM Support**: Azure OpenAI, OpenAI, Ollama (local)
+- **🔌 Pluggable LLM Support**: OpenAI, Azure OpenAI, Ollama (local)
 - **📊 RAG (Retrieval Augmented Generation)**: Context-aware responses from your data
 - **🗄️ Vector Database**: ChromaDB for semantic search
-- **☁️ Azure Storage Integration**: Sync data from Azure Blob Storage
 - **🔧 Customizable Handlers**: Create domain-specific query handlers
 - **🔒 Security Built-in**: Rate limiting, input validation, API key auth
 - **🎨 Streamlit UI**: Modern, responsive chat interface
@@ -72,15 +71,7 @@ llm:
     deployment_name: "gpt-4o"
 ```
 
-### 2. Azure Storage (`config/storage.yaml`)
-
-```yaml
-azure_blob:
-  connection_string: "YOUR_CONNECTION_STRING"
-  container_name: "your-container"
-```
-
-### 3. System Prompts (`config/prompts.yaml`)
+### 2. System Prompts (`config/prompts.yaml`)
 
 ```yaml
 system_prompt: |
@@ -112,8 +103,7 @@ ai_agent_mvp/
 ├── README.md                  # This file
 │
 ├── config/                    # ⚙️ Configuration files
-│   ├── settings.yaml          # Main settings (LLM, handlers, UI)
-│   ├── storage.yaml           # Azure Storage credentials
+│   ├── settings.yaml          # Main settings (LLM, UI)
 │   └── prompts.yaml           # System prompts (customizable)
 │
 ├── core/                      # 🔧 Core components
@@ -123,9 +113,8 @@ ai_agent_mvp/
 │   ├── rag_engine.py          # RAG query engine
 │   └── security.py            # Rate limiting, validation, auth
 │
-├── storage/                   # 💾 Data storage integration
+├── storage/                   # 💾 Data loading
 │   ├── __init__.py
-│   ├── azure_connector.py     # Azure Blob Storage connector
 │   └── data_loader.py         # Data loading utilities (JSON, CSV, TXT)
 │
 ├── handlers/                  # 🎯 Query handlers (CUSTOMIZE THESE)

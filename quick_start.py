@@ -91,11 +91,9 @@ def check_env_vars():
     required_vars = []
     warnings = []
     
-    # Check Azure OpenAI
-    if not os.getenv("AZURE_OPENAI_API_KEY"):
-        warnings.append("AZURE_OPENAI_API_KEY not set")
-    if not os.getenv("AZURE_OPENAI_ENDPOINT"):
-        warnings.append("AZURE_OPENAI_ENDPOINT not set")
+    # Check OpenAI
+    if not os.getenv("OPENAI_API_KEY"):
+        warnings.append("OPENAI_API_KEY not set")
     
     if warnings:
         print("⚠️  Environment variables warnings:")
